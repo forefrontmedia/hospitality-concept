@@ -4,7 +4,7 @@ document.addEventListener("keydown",e=>{if(e.key=="Escape"&&nav.classList.contai
 const hv=$(".hero video"),pb=$("#pause");if(hv){const say=()=>{pb.setAttribute("aria-label",hv.paused?"Play video":"Pause video");pb.classList.toggle("off",hv.paused)};hv.onplay=hv.onpause=say;pb.onclick=()=>hv.paused?hv.play():hv.pause();if(matchMedia("(prefers-reduced-motion:reduce)").matches){hv.autoplay=false;hv.pause()}else hv.play().catch(say);say()}
 all(".ba").forEach(b=>{const r=$("input",b);r.oninput=()=>b.style.setProperty("--x",r.value+"%")});
 // fill every row of a photo wall edge to edge
-const fit=w=>{const W=Math.floor(w.getBoundingClientRect().width),g=8,T=innerWidth<820?150:290,b=all("button:not([hidden])",w),r=b.map(x=>parseFloat(x.style.getPropertyValue("--r")));if(!W||!b.length)return;w.classList.add("fit");let rows=[],cur=[],sum=0;r.forEach((v,i)=>{cur.push(i);sum+=v;if((W-g*(cur.length-1))/sum<=T){rows.push(cur);cur=[];sum=0}});
+const fit=w=>{const W=Math.floor(w.getBoundingClientRect().width),g=innerWidth<=820?8:14,T=innerWidth<820?170:350,b=all("button:not([hidden])",w),r=b.map(x=>parseFloat(x.style.getPropertyValue("--r")));if(!W||!b.length)return;w.classList.add("fit");let rows=[],cur=[],sum=0;r.forEach((v,i)=>{cur.push(i);sum+=v;if((W-g*(cur.length-1))/sum<=T){rows.push(cur);cur=[];sum=0}});
 if(cur.length){const h=(W-g*(cur.length-1))/sum;if(rows.length&&h>T*1.55){const m=rows.pop().concat(cur),half=Math.ceil(m.length/2);if(m.length>3)rows.push(m.slice(0,half),m.slice(half));else rows.push(m)}else rows.push(cur)}
 rows.forEach(o=>{const s=o.reduce((a,i)=>a+r[i],0),h=Math.min((W-g*(o.length-1))/s,T*2.2);o.forEach(i=>{b[i].style.width=Math.floor(h*r[i]*100)/100-.02+"px";b[i].style.height=h+"px"})})};
 const fitAll=()=>all(".wall").forEach(fit);fitAll();const ro=new ResizeObserver(es=>es.forEach(e=>{const w=e.target,n=Math.floor(e.contentRect.width);if(w._w!=n){w._w=n;fit(w)}}));all(".wall").forEach(w=>ro.observe(w));
@@ -22,4 +22,3 @@ if(f){set=[{v:f.dataset.v,p:$("img",f).src}];at=0;show()}
 if(w){const L=all("button:not(.out)",w.closest(".wall")).filter(b=>b.dataset.full);set=L.map(b=>({src:b.dataset.full,alt:$("img",b).alt}));at=L.indexOf(w);show()}});
 all("[data-more]").forEach(b=>b.onclick=()=>{all("[hidden]",$("#"+b.dataset.more)).forEach(x=>x.hidden=false);fitAll();b.remove()});
 all(".chips button").forEach(b=>b.onclick=()=>{all(".chips button").forEach(x=>x.setAttribute("aria-pressed",x==b));all("#more button").forEach(x=>{const o=b.dataset.k!="all"&&x.dataset.k!=b.dataset.k;x.hidden=o;x.classList.toggle("out",o)});fitAll()});
-all(".doors a").forEach(a=>{a.onmouseenter=a.onfocus=()=>all(".doors a").forEach(x=>x.classList.toggle("on",x==a))});
